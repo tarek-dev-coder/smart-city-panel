@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Threat Classification">
+    <title>Threats - AI Control Center</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="threats">
+    <div class="shell">
+        <header class="topbar">
+            <h1>AI Control Center</h1>
+            <nav class="nav">
+                <a href="index.html" data-i18n="nav.dashboard">Dashboard</a>
+                <a href="traffic.html" data-i18n="nav.traffic">Traffic</a>
+                <a href="energy.html" data-i18n="nav.energy">Energy</a>
+                <a href="threats.html" data-i18n="nav.threats">Threats</a>
+                <a href="reports.html" data-i18n="nav.reports">Reports</a>
+            </nav>
+        </header>
+
+        <main class="page">
+            <section class="hero">
+                <h2 data-i18n="threats.title">Threat Classification Engine</h2>
+                <p class="muted" data-i18n="threats.subtitle">AI-powered security anomaly detection</p>
+                <div class="stats" id="threat-stats">
+                    <!-- Loaded by JS -->
+                </div>
+            </section>
+
+            <div class="grid two split">
+                <section class="panel">
+                    <div class="panel-head topbar" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
+                        <div>
+                            <h3 data-i18n="threats.logs">Security Logs</h3>
+                        </div>
+                        <div class="filters">
+                            <select id="threat-level-filter" aria-label="Filter by level">
+                                <option value="" data-i18n="threats.filter.all">All Levels</option>
+                                <option value="critical" data-i18n="threats.filter.critical">Critical</option>
+                                <option value="high" data-i18n="threats.filter.high">High</option>
+                                <option value="medium" data-i18n="threats.filter.medium">Medium</option>
+                            </select>
+                            <input type="text" id="threat-type-filter" placeholder="Search by type..." data-i18n="threats.filter.placeholder" aria-label="Filter by type">
+                        </div>
+                    </div>
+                    <div class="table-wrap" id="threat-table">
+                        <!-- Loaded by JS -->
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <h3 data-i18n="threats.run">Run Classification</h3>
+                    </div>
+                    <form id="threat-classify-form" class="form">
+                        <fieldset>
+                            <legend data-i18n="threats.form.legend">New Event Telemetry</legend>
+                            <label>
+                                <span data-i18n="threats.form.type">Event Type</span>
+                                <input type="text" name="type" required placeholder="e.g. network, physical" data-i18n="threats.form.type.placeholder">
+                            </label>
+                            <label>
+                                <span data-i18n="threats.form.source">Source Node</span>
+                                <input type="text" name="source" required placeholder="e.g. gateway, camera-01" data-i18n="threats.form.source.placeholder">
+                            </label>
+                            <label>
+                                <span data-i18n="threats.form.frequency">Event Frequency</span>
+                                <input type="number" name="frequency" required min="1" placeholder="Occurrences per hour">
+                            </label>
+                            <label>
+                                <span data-i18n="threats.form.desc">Description</span>
+                                <textarea name="description" rows="3" placeholder="Context or payload snippet..." data-i18n="threats.form.desc.placeholder"></textarea>
+                            </label>
+                        </fieldset>
+                        <button type="submit" data-i18n="threats.form.btn">Analyze with AI</button>
+                    </form>
+                    <div id="threat-result" class="result">
+                        <span class="muted" data-i18n="threats.result.waiting">Awaiting classification payload...</span>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="/js/i18n.js"></script>
+    <script src="/js/script.js"></script>
+</body>
+</html>

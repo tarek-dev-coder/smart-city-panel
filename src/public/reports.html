@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI Reports & Analytics">
+    <title>Reports - AI Control Center</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="reports">
+    <div class="shell">
+        <header class="topbar">
+            <h1>AI Control Center</h1>
+            <nav class="nav">
+                <a href="index.html" data-i18n="nav.dashboard">Dashboard</a>
+                <a href="traffic.html" data-i18n="nav.traffic">Traffic</a>
+                <a href="energy.html" data-i18n="nav.energy">Energy</a>
+                <a href="threats.html" data-i18n="nav.threats">Threats</a>
+                <a href="reports.html" data-i18n="nav.reports">Reports</a>
+            </nav>
+        </header>
+
+        <main class="page">
+            <section class="hero">
+                <h2 data-i18n="reports.title">Advanced Analytics</h2>
+                <p class="muted" data-i18n="reports.subtitle">Generate predictive models and automated compliance reports</p>
+            </section>
+
+            <div class="grid reports-layout">
+                <section class="panel">
+                    <div class="panel-head">
+                        <h3 data-i18n="reports.predict.title">Traffic Prediction Engine</h3>
+                    </div>
+                    <form id="predict-form" class="form">
+                        <fieldset>
+                            <legend data-i18n="reports.predict.legend">Forecasting Parameters</legend>
+                            <label>
+                                <span data-i18n="reports.predict.hour">Time of Day (Hour)</span>
+                                <input type="number" name="hour" required min="0" max="23" placeholder="e.g., 18" data-i18n="reports.predict.hour.placeholder">
+                            </label>
+                            <label>
+                                <span data-i18n="reports.predict.vehicles">Estimated Vehicles</span>
+                                <input type="number" name="vehicles" required min="0" placeholder="e.g., 1500" data-i18n="reports.predict.vehicles.placeholder">
+                            </label>
+                            <label>
+                                <span data-i18n="reports.predict.weather">Weather Condition</span>
+                                <select name="weather" required>
+                                    <option value="sunny" data-i18n="reports.weather.sunny">Sunny</option>
+                                    <option value="cloudy" data-i18n="reports.weather.cloudy">Cloudy</option>
+                                    <option value="rainy" data-i18n="reports.weather.rainy">Rainy</option>
+                                    <option value="stormy" data-i18n="reports.weather.stormy">Stormy</option>
+                                </select>
+                            </label>
+                        </fieldset>
+                        <button type="submit" data-i18n="reports.predict.btn">Run Prediction</button>
+                    </form>
+                    <div id="predict-result" class="result">
+                        <span class="muted" data-i18n="reports.predict.waiting">Awaiting prediction parameters...</span>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-head">
+                        <h3 data-i18n="reports.report.title">Compliance Report Generator</h3>
+                    </div>
+                    <form id="report-form" class="form">
+                        <fieldset>
+                            <legend data-i18n="reports.report.legend">Report Configuration</legend>
+                            <label>
+                                <span data-i18n="reports.report.title_input">Report Title</span>
+                                <input type="text" name="title" required placeholder="e.g. Q3 Security Audit" data-i18n="reports.report.title_input.placeholder">
+                            </label>
+                            <label>
+                                <span data-i18n="reports.report.level">Reporting Level</span>
+                                <select name="severity" required>
+                                    <option value="standard" data-i18n="reports.level.standard">Standard Internal</option>
+                                    <option value="high" data-i18n="reports.level.high">High-Level Executive</option>
+                                    <option value="critical" data-i18n="reports.level.critical">Critical Compliance</option>
+                                </select>
+                            </label>
+                        </fieldset>
+                        <button type="submit" data-i18n="reports.report.btn">Generate Report</button>
+                    </form>
+                    <div id="report-result" class="result" style="display: none;">
+                        <!-- Status message shown here -->
+                    </div>
+                </section>
+
+                <section class="panel report-preview-section">
+                    <div class="panel-head topbar" style="border-bottom: none; margin-bottom: 0;">
+                        <h3 data-i18n="reports.report.preview">Report Preview</h3>
+                        <div class="nav" style="gap: 8px;">
+                            <button id="btn-export-pdf" class="btn-small" data-i18n="reports.report.export_pdf">Export PDF</button>
+                            <button id="btn-export-csv" class="btn-small secondary" data-i18n="reports.report.export_csv">Export CSV</button>
+                        </div>
+                    </div>
+                    <div id="report-document" class="report-document">
+                        <div class="report-placeholder muted" data-i18n="reports.report.waiting">No report generated yet.</div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="/js/i18n.js"></script>
+    <script src="/js/script.js"></script>
+</body>
+</html>
